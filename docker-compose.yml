@@ -1,0 +1,34 @@
+services:
+  postgres-db:
+    image: postgres:latest
+    container_name: inventory-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: inventory_db
+    ports:
+      - "5432:5432"
+    networks:
+      - inventory-network
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: inventory-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+    ports:
+      - "9090:9090"
+    networks:
+      - inventory-network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: inventory-grafana
+    ports:
+      - "3000:3000"
+    networks:
+      - inventory-network
+
+networks:
+  inventory-network:
+    driver: bridge
